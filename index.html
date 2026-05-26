@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>PAINEL</title>
+
+<link rel="icon" href="data:,">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#020617;
+  --card:#081120;
+  --line:rgba(255,255,255,.08);
+  --text:#e2e8f0;
+  --muted:#94a3b8;
+  --blue:#4a9eff;
+  --purple:#7c3aed;
+  --red:#ef4444;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:Inter,system-ui,sans-serif;
+  color:var(--text);
+  background:#020617;
+}
+
+/* FUNDO */
+
+.space-bg{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:-1;
+  background:
+    radial-gradient(circle at top,
+      rgba(59,130,246,.15),
+      transparent 30%),
+    radial-gradient(circle at bottom right,
+      rgba(139,92,246,.18),
+      transparent 35%),
+    linear-gradient(
+      180deg,
+      #020617,
+      #050816,
+      #000
+    );
+}
+
+.stars,
+.stars2{
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+    radial-gradient(2px 2px at 40px 70px,#4a9eff,transparent),
+    radial-gradient(1px 1px at 90px 40px,#fff,transparent),
+    radial-gradient(1px 1px at 130px 80px,#fff,transparent),
+    radial-gradient(2px 2px at 160px 120px,#7c3aed,transparent);
+
+  background-size:200px 200px;
+  animation:spaceMove 60s linear infinite;
+  opacity:.7;
+}
+
+.stars2{
+  animation-duration:120s;
+  opacity:.35;
+}
+
+@keyframes spaceMove{
+  from{
+    transform:translateY(0);
+  }
+
+  to{
+    transform:translateY(-200px);
+  }
+}
+
+.planet{
+  position:absolute;
+  right:-120px;
+  top:-120px;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 30%,
+      #60a5fa,
+      #2563eb,
+      #1e1b4b);
+
+  box-shadow:
+    0 0 120px rgba(59,130,246,.25);
+
+  opacity:.85;
+}
+
+.planet-ring{
+  position:absolute;
+  right:-180px;
+  top:20px;
+  width:560px;
+  height:140px;
+  border-radius:50%;
+  border:16px solid rgba(255,255,255,.12);
+  transform:rotate(-18deg);
+  filter:blur(1px);
+}
+
+/* VIEW */
+
+.view{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:.35s;
+}
+
+.hidden{
+  opacity:0;
+  pointer-events:none;
+}
+
+/* LOGIN */
+
+.login-container{
+  width:min(420px,92%);
+}
+
+.login-box{
+  background:rgba(8,15,28,.58);
+  backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:28px;
+  padding:42px;
+  box-shadow:
+    0 20px 80px rgba(0,0,0,.55),
+    0 0 40px rgba(74,158,255,.12),
+    inset 0 1px 0 rgba(255,255,255,.06);
+
+  overflow:hidden;
+  position:relative;
+}
+
+.logo{
+  width:90px;
+  height:90px;
+  margin:auto;
+  margin-bottom:24px;
+  border-radius:26px;
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #7c3aed
+    );
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:42px;
+
+  box-shadow:
+    0 10px 40px rgba(74,158,255,.35);
+}
+
+.login-title{
+  text-align:center;
+  font-size:38px;
+  font-weight:800;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fff,
+      #4a9eff
+    );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  letter-spacing:3px;
+  margin-bottom:8px;
+}
+
+.login-subtitle{
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:28px;
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+.form{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.inp{
+  width:100%;
+  height:56px;
+  padding:0 18px;
+  border-radius:16px;
+  background:
+    rgba(255,255,255,.04);
+
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  color:white;
+  font-size:15px;
+  outline:none;
+  transition:.28s;
+}
+
+.inp:focus{
+  border-color:#4a9eff;
+  background:
+    rgba(255,255,255,.06);
+
+  box-shadow:
+    0 0 0 4px rgba(74,158,255,.08),
+    0 10px 25px rgba(74,158,255,.12);
+}
+
+.btn-login{
+  height:56px;
+  border:none;
+  border-radius:18px;
+  cursor:pointer;
+  color:white;
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:2px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #4f46e5
+    );
+
+  box-shadow:
+    0 10px 30px rgba(37,99,235,.35);
+
+  transition:.25s;
+}
+
+.btn-login:hover{
+  transform:translateY(-3px);
+}
+
+.login-error{
+  text-align:center;
+  color:#f87171;
+  min-height:20px;
+  font-size:13px;
+}
+
+/* PANEL */
+
+.panel-page{
+  width:100%;
+  height:100%;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:20px;
+  border-bottom:
+    1px solid rgba(255,255,255,.06);
+
+  margin-bottom:22px;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.brand-dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#4a9eff;
+
+  box-shadow:
+    0 0 15px #4a9eff,
+    0 0 30px #4a9eff;
+}
+
+.brand-title{
+  font-size:24px;
+  font-weight:700;
+}
+
+.status{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.pill{
+  height:42px;
+  padding:0 18px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+
+  background:
+    rgba(255,255,255,.04);
+
+  border:
+    1px solid rgba(255,255,255,.06);
+
+  font-size:13px;
+}
+
+.btn{
+  height:42px;
+  padding:0 18px;
+  border-radius:14px;
+
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  background:
+    rgba(255,255,255,.04);
+
+  color:white;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+}
+
+.content{
+  flex:1;
+  overflow:auto;
+  padding-right:6px;
+}
+
+/* LISTA */
+
+.grid{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.record-card{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+
+  background:rgba(8,15,28,.55);
+
+  backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,.06);
+
+  border-radius:22px;
+
+  padding:18px 22px;
+
+  transition:.25s;
+
+  position:relative;
+
+  overflow:hidden;
+}
+
+.record-card::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:4px;
+
+  background:linear-gradient(
+    180deg,
+    #4a9eff,
+    #7c3aed
+  );
+}
+
+.record-card:hover{
+  transform:translateY(-3px);
+}
+
+.record-info{
+  flex:1;
+  display:grid;
+  grid-template-columns:
+    repeat(auto-fit,minmax(140px,1fr));
+
+  gap:14px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.label{
+  font-size:10px;
+  color:#60a5fa;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.data-value{
+  padding:10px 12px;
+  border-radius:12px;
+
+  background:
+    rgba(255,255,255,.04);
+
+  border:
+    1px solid rgba(255,255,255,.05);
+
+  font-size:14px;
+
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+
+  cursor:pointer;
+}
+
+.actions{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  width:140px;
+}
+
+.action-btn{
+  height:46px;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  color:white;
+  font-weight:700;
+}
+
+.copy-btn{
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #1d4ed8
+    );
+}
+
+.delete-btn{
+  background:
+    linear-gradient(
+      135deg,
+      #b91c1c,
+      #ef4444
+    );
+}
+
+.empty{
+  text-align:center;
+  padding:60px;
+  color:var(--muted);
+}
+
+/* TOAST */
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:22px;
+  transform:translateX(-50%);
+
+  padding:14px 22px;
+  border-radius:18px;
+
+  background:
+    rgba(8,15,28,.75);
+
+  backdrop-filter:blur(20px);
+
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  opacity:0;
+  pointer-events:none;
+
+  transition:.25s;
+}
+
+.toast.show{
+  opacity:1;
+
+  transform:
+    translateX(-50%)
+    translateY(-8px);
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="notificationSound" preload="auto">
+  <source src="mixkit-confirmation-tone-2867.wav" type="audio/wav">
+</audio>
+
+<div class="space-bg">
+  <div class="stars"></div>
+  <div class="stars stars2"></div>
+  <div class="planet"></div>
+  <div class="planet-ring"></div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginView" class="view">
+
+  <div class="login-container">
+
+    <div class="login-box">
+
+      <div class="logo">☠️</div>
+
+      <div class="login-title">
+        PAINEL
+      </div>
+
+      <div class="login-subtitle">
+        LOGIN
+      </div>
+
+      <form class="form" onsubmit="handleLogin(event)">
+
+        <input
+          id="u"
+          class="inp"
+          placeholder="Usuário"
+        >
+
+        <input
+          id="p"
+          class="inp"
+          type="password"
+          placeholder="Senha"
+        >
+
+        <button class="btn-login">
+          ENTRAR
+        </button>
+
+        <div id="loginErr" class="login-error"></div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- PANEL -->
+
+<div id="panelView" class="view hidden">
+
+  <div class="panel-page">
+
+    <div class="topbar">
+
+      <div class="brand">
+
+        <div class="brand-dot"></div>
+
+        <div>
+          <div class="brand-title">
+            PAINEL
+          </div>
+
+          <div class="status" id="status">
+            Conectado
+          </div>
+        </div>
+
+      </div>
+
+      <div class="controls">
+
+        <div class="pill" id="countPill">
+          0 registros
+        </div>
+
+        <button class="btn" onclick="refreshPanel()">
+          Atualizar
+        </button>
+
+        <button class="btn" onclick="logout()">
+          Sair
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="content">
+
+      <div id="list" class="grid"></div>
+
+      <div id="empty" class="empty" hidden>
+        Nenhum registro encontrado
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div id="toast" class="toast">
+  Copiado
+</div>
+
+<script>
+
+var API_BASE =
+"https://script.google.com/macros/s/AKfycbwq-jFv7dnl2fjIYL4FVxTDV0Jr2dDqJbUI5DJvq07tkPEvQg05OYS-6h3Dbn7bVkQ2/exec";
+
+var API_KEY = "minha-chave-123";
+
+var LOGIN_USER = "admin";
+var LOGIN_PASS = "123";
+
+var POLL_MS = 5000;
+
+var pollingTimer = null;
+
+var hiddenRows = [];
+
+var currentRows = [];
+
+function _el(id){
+  return document.getElementById(id);
+}
+
+function _setText(id,txt){
+  var el = _el(id);
+  if(el) el.textContent = txt;
+}
+
+function toast(msg){
+
+  var t = _el("toast");
+
+  t.textContent = msg;
+
+  t.classList.add("show");
+
+  setTimeout(function(){
+    t.classList.remove("show");
+  },1400);
+}
+
+function showLogin(){
+  _el("panelView").classList.add("hidden");
+  _el("loginView").classList.remove("hidden");
+}
+
+function showPanel(){
+  _el("loginView").classList.add("hidden");
+  _el("panelView").classList.remove("hidden");
+}
+
+function handleLogin(e){
+
+  e.preventDefault();
+
+  var u = _el("u").value.trim().toLowerCase();
+  var p = _el("p").value.trim();
+
+  if(
+    u !== LOGIN_USER.toLowerCase()
+    || p !== LOGIN_PASS
+  ){
+    _setText("loginErr","Usuário ou senha incorretos");
+    return;
+  }
+
+  _setText("loginErr","");
+
+  showPanel();
+
+  refreshPanel();
+
+  startPolling();
+}
+
+function logout(){
+
+  stopPolling();
+
+  _el("u").value = "";
+  _el("p").value = "";
+
+  showLogin();
+}
+
+function copyFormatted(row){
+
+  var txt =
+`NOME: ${row.nome || "-"}
+
+CPF: ${row.cpf || "-"}
+
+TELEFONE: ${row.telefone || "-"}
+
+PIX: ${row.chavePix || "-"}
+
+VALOR: ${row.valorPix || "-"}`;
+
+  navigator.clipboard.writeText(txt);
+
+  toast("Copiado");
+}
+
+function jsonp(url,onOk,onErr){
+
+  var cb =
+    "__cb_" +
+    Math.random().toString(16).slice(2);
+
+  var s =
+    document.createElement("script");
+
+  var sep =
+    url.includes("?") ? "&" : "?";
+
+  var full =
+    url +
+    sep +
+    "callback=" +
+    cb +
+    "&_=" +
+    Date.now();
+
+  window[cb] = function(data){
+
+    cleanup();
+
+    if(onOk) onOk(data);
+  };
+
+  function cleanup(){
+
+    delete window[cb];
+
+    if(s.parentNode)
+      s.parentNode.removeChild(s);
+  }
+
+  s.onerror = function(){
+
+    cleanup();
+
+    if(onErr) onErr();
+  };
+
+  s.src = full;
+
+  document.body.appendChild(s);
+}
+
+function formatDate(dateString){
+
+  if(!dateString)
+    return "-";
+
+  var d = new Date(dateString);
+
+  if(isNaN(d))
+    return dateString;
+
+  return d.toLocaleString("pt-BR");
+}
+
+function render(rows){
+
+  currentRows = rows.slice();
+
+  var list = _el("list");
+
+  list.innerHTML = "";
+
+  var visibleRows = currentRows.filter(function(r){
+
+    return hiddenRows.indexOf(
+      String(r.rowNumber)
+    ) === -1;
+
+  });
+
+  _setText(
+    "countPill",
+    visibleRows.length + " registros"
+  );
+
+  _el("empty").hidden =
+    visibleRows.length !== 0;
+
+  visibleRows
+    .slice()
+    .reverse()
+    .forEach(function(row){
+
+      var card =
+        document.createElement("div");
+
+      card.className =
+        "record-card";
+
+      card.innerHTML = `
+
+      <div class="record-info">
+
+        <div class="field">
+          <div class="label">Data</div>
+          <div class="data-value">
+            ${formatDate(row.data)}
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label">Nome</div>
+          <div class="data-value">
+            ${row.nome || '-'}
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label">CPF</div>
+          <div class="data-value">
+            ${row.cpf || '-'}
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label">Telefone</div>
+          <div class="data-value">
+            ${row.telefone || '-'}
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label">PIX</div>
+          <div class="data-value">
+            ${row.chavePix || '-'}
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label">Valor</div>
+          <div class="data-value">
+            ${row.valorPix || '-'}
+          </div>
+        </div>
+
+      </div>
+
+      <div class="actions">
+
+        <button class="action-btn copy-btn">
+          Copiar
+        </button>
+
+        <button class="action-btn delete-btn">
+          Remover
+        </button>
+
+      </div>
+
+      `;
+
+      card.querySelector(".copy-btn").onclick =
+      function(){
+
+        copyFormatted(row);
+
+      };
+
+      card.querySelector(".delete-btn").onclick =
+      function(){
+
+        hiddenRows.push(
+          String(row.rowNumber)
+        );
+
+        render(currentRows);
+
+        toast("Removido");
+
+      };
+
+      list.appendChild(card);
+
+    });
+
+}
+
+function refreshPanel(){
+
+  _setText(
+    "status",
+    "Atualizando..."
+  );
+
+  var url =
+    API_BASE +
+    "?action=last&n=200&key=" +
+    encodeURIComponent(API_KEY);
+
+  jsonp(
+
+    url,
+
+    function(data){
+
+      if(
+        !data ||
+        !data.ok
+      ){
+        _setText(
+          "status",
+          "Offline"
+        );
+
+        return;
+      }
+
+      var rows =
+        data.rows || [];
+
+      render(rows);
+
+      _setText(
+        "status",
+        "Atualizado"
+      );
+    },
+
+    function(){
+
+      _setText(
+        "status",
+        "Offline"
+      );
+    }
+  );
+}
+
+function startPolling(){
+
+  stopPolling();
+
+  pollingTimer =
+    setInterval(
+      refreshPanel,
+      POLL_MS
+    );
+}
+
+function stopPolling(){
+
+  clearInterval(
+    pollingTimer
+  );
+}
+
+</script>
+
+</body>
+</html>
